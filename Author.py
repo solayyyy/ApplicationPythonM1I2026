@@ -2,7 +2,7 @@ from Document import Document
 
 
 class Author:
-    """Classe représentant un auteur et sa production documentaire."""
+
 
     def __init__(self, name: str):
         self.name = name

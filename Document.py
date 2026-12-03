@@ -13,7 +13,7 @@ class Document:
         self.type = "Document"
 
     def afficher_infos(self):
-        """Affiche l'ensemble des métadonnées et un extrait du document."""
+        #Affiche l'ensemble des métadonnées et un extrait du document
         date_str = self.date.strftime("%Y-%m-%d") if isinstance(self.date, datetime) else str(self.date)
         print(f"Titre   : {self.titre}")
         print(f"Auteur  : {self.auteur}")
@@ -32,13 +32,15 @@ class Document:
 
 
 class HackerNewsDocument(Document):
-    """Classe fille représentant un post issu de Hacker News."""
+    #Classe fille représentant un Hacker News.
 
+    #TD5 Partie 1.1.1
     def __init__(self, titre: str, auteur: str, date: datetime, url: str, texte: str, nb_commentaires: int = 0):
         super().__init__(titre, auteur, date, url, texte)
         self.nb_commentaires = nb_commentaires
         self.type = "HackerNews"
 
+    #TD5 Partie 1.1.2
     def get_nb_commentaires(self) -> int:
         return self.nb_commentaires
 
@@ -48,18 +50,21 @@ class HackerNewsDocument(Document):
     def getType(self) -> str:
         return self.type
 
+    #TD5 Partie 1.1.3
     def __str__(self) -> str:
         return f"[HackerNews] {self.titre} ({self.nb_commentaires} commentaires)"
 
 
 class ArxivDocument(Document):
-    """Classe fille représentant un article scientifique issu d'Arxiv."""
+    #Classe fille Arxiv.
 
+    #TD5 Partie 2.1.1
     def __init__(self, titre: str, auteur: str, date: datetime, url: str, texte: str, co_auteurs: list[str] | None = None):
         super().__init__(titre, auteur, date, url, texte)
         self.co_auteurs = co_auteurs if co_auteurs is not None else []
         self.type = "Arxiv"
 
+    #TD5 Partie 2.1.2
     def get_co_auteurs(self) -> list[str]:
         return self.co_auteurs
 
@@ -69,13 +74,14 @@ class ArxivDocument(Document):
     def getType(self) -> str:
         return self.type
 
+    #TD5 Partie 2.1.3
     def __str__(self) -> str:
         co_aut_str = f" (+ {len(self.co_auteurs)} co-auteurs)" if self.co_auteurs else ""
         return f"[Arxiv] {self.titre}{co_aut_str}"
 
 
 class DocumentFactory:
-    """Patron de conception Usine (Factory) pour instancier le bon type de Document."""
+    #TD5 Partie 4.2 Générateur de documents (Factory Pattern)
 
     @staticmethod
     def create_document(source: str, titre: str, auteur: str, date: datetime, url: str, texte: str, **kwargs) -> Document:

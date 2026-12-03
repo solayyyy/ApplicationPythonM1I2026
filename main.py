@@ -7,7 +7,7 @@ import xmltodict
 
 from Corpus import Corpus
 from Document import DocumentFactory
-
+from test_td5 import verifier_td5
 
 def recuperer_hackernews(thematique: str, limite: int = 50) -> list:
     """Interroge l'API Algolia de Hacker News et retourne une liste de HackerNewsDocument."""
@@ -97,6 +97,10 @@ def recuperer_arxiv(thematique: str, limite: int = 50) -> list:
 
 
 if __name__ == "__main__":
+
+    #verif td5
+    verifier_td5()
+
     # Chemin multi-plateforme (respect des consignes du rapport)
     dossier_data = os.path.join(os.path.dirname(__file__), "data")
     os.makedirs(dossier_data, exist_ok=True)
@@ -125,10 +129,9 @@ if __name__ == "__main__":
     print()
     corpus.afficher_tri_titre(n=5)
 
-    # Statistiques d'un auteur (TD 4 - 2.4)
-    if corpus.authors:
-        premier_auteur = next(iter(corpus.authors.values()))
-        print(f"\nExemple auteur -> {premier_auteur}, taille moyenne : {premier_auteur.taille_moyenne_documents():.1f} caractères")
+    print("\nExemples d'auteurs disponibles :", list(corpus.authors.keys())[:5])
+    nom_recherche = input("Entrez le nom d'un auteur pour voir ses statistiques : ").strip()
+    corpus.stats_auteur(nom_recherche)
 
     # Vérifications TD 6
     print("\n--- Recherche du mot 'climate' ---")
@@ -142,3 +145,28 @@ if __name__ == "__main__":
 
     print("\n--- Statistiques textuelles ---")
     corpus.stats(n=10)
+
+
+    #TD7 1.1
+    mots_uniques = set()
+    compteur_occurrences = {}   
+
+    for doc in corpus.id2doc.values():
+        texte_propre = corpus.nettoyer_texte(doc.texte)
+        mots = texte_propre.split(" ")
+
+        for mot in mots:
+            if mot:
+                mots_uniques.add(mot)
+                compteur_occurrences[mot] = compteur_occurrences.get(mot, 0) + 1
+
+    vocab = {}
+    for identifiant, mot in enumerate(sorted(mots_uniques)):
+        vocab[mot] = {
+            "id": identifiant,
+            "total_occ": compteur_occurrences[mot]
+        }
+
+    print(f"\nNombre de mots dans vocab : {len(vocab)}")
+    for mot in list(vocab.keys())[:5]:
+        print(f"Mot : '{mot}', ID : {vocab[mot]['id']}")

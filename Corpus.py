@@ -11,6 +11,7 @@ from Document import Document, DocumentFactory
 class Corpus:
     """Classe gérant une collection de documents et d'auteurs (implémentée en Singleton)."""
 
+    #Test patron de type Singleton 
     _instance = None
 
     def __new__(cls, nom: str = "Mon Corpus"):
@@ -68,6 +69,22 @@ class Corpus:
         print(f"--- Top {n} documents triés par titre ---")
         for doc in docs_tries[:n]:
             print(f"({doc.getType()}) {doc.titre}")
+
+    def afficher_articles(self):
+        """Affiche tous les articles du corpus avec leur source via getType() (TD 5 - 3.2)."""
+        print(f"--- Liste des articles du corpus '{self.nom}' ---")
+        for doc_id, doc in self.id2doc.items():
+            print(f"[{doc_id}] ({doc.getType()}) {doc.titre}")
+
+    def stats_auteur(self, nom_auteur: str):
+        """Affiche le nombre de documents et la taille moyenne pour un auteur donné (TD 4 - 2.4)."""
+        if nom_auteur in self.authors:
+            auteur = self.authors[nom_auteur]
+            print(f"Auteur : {auteur.name}")
+            print(f"Nombre de documents produits : {auteur.ndoc}")
+            print(f"Taille moyenne des documents : {auteur.taille_moyenne_documents():.2f} caractères")
+        else:
+            print(f"L'auteur '{nom_auteur}' n'a pas été trouvé dans le corpus.")
 
     def save(self, filepath: str):
         """Sauvegarde le corpus sur le disque au format CSV (séparateur tabulation)."""
@@ -148,12 +165,14 @@ class Corpus:
             })
         return pd.DataFrame(resultats)
 
+    #Partie 2.1 TD6
     @staticmethod
     def supprimer_balises(texte: str) -> str:
         """Remplace toutes les balises HTML par des espaces (TD 6 - 2.1)."""
         texte_unescaped = html.unescape(texte)
         return re.sub(r"<[^>]+>", " ", texte_unescaped)
 
+    #Nettoyage du texte TD 6 - 2.2
     def nettoyer_texte(self, texte: str) -> str:
         """Applique la chaîne de nettoyage complète sur un texte (TD 6 - 2.2)."""
         texte = self.supprimer_balises(texte)
@@ -166,10 +185,8 @@ class Corpus:
         return texte
 
     def stats(self, n: int = 10) -> pd.DataFrame:
-        """
-        Calcule le vocabulaire, la fréquence totale (TF) et la fréquence documentaire (DF)
-        en un seul passage sur le corpus, puis affiche les n mots les plus fréquents (TD 6 - 2.3 à 2.5).
-        """
+        
+        #TD6 Partie 2.3 : Statistiques textuelles (fréquence des mots et fréquence des documents)
         term_freq: dict[str, int] = {}
         doc_freq: dict[str, int] = {}
 
@@ -187,7 +204,7 @@ class Corpus:
             for mot in mots_uniques_doc:
                 doc_freq[mot] = doc_freq.get(mot, 0) + 1
 
-        # Construction du tableau freq avec pandas
+        # Construction du tableau freq avec pandas TD6 Partie 2.4
         data = [
             {"mot": mot, "term_frequency": tf, "document_frequency": doc_freq[mot]}
             for mot, tf in term_freq.items()
@@ -204,3 +221,5 @@ class Corpus:
 
     def __repr__(self) -> str:
         return f"<Corpus '{self.nom}' : {self.ndoc} documents, {self.naut} auteurs>"
+
+    
