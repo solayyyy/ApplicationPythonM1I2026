@@ -39,18 +39,19 @@ for phrase in phrases:
 #initialisation de la fonction            
 search_engine = SearchEngine(corpus)
 
+#Plus les 3 tests
 test1 = search_engine.search("freedom", n_docs=5)
-print("=== Résultats pour 'freedom' ===")
+print("Résultats pour 'freedom' : ")
 print(test1)
 
 
 test2 = search_engine.search("economy jobs", n_docs=5)
-print("\n=== Résultats pour 'economy jobs' ===")
+print("\nRésultats pour 'economy jobs' : ")
 print(test2)
 
 
 test3 = search_engine.search("american people", n_docs=5)
-print("\n=== Résultats pour 'american people' ===")
+print("\nRésultats pour 'american people' : ")
 print(test3)
 
 #test

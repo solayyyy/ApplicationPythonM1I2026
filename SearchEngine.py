@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
+from tqdm import tqdm
 
 from Corpus import Corpus
 
@@ -48,7 +49,7 @@ class SearchEngine:
 
         self._doc_ids = list(self.corpus.id2doc.keys())
 
-        for row_idx, doc_id in enumerate(self._doc_ids):
+        for row_idx, doc_id in enumerate(tqdm(self._doc_ids, desc="Construction de la matrice TF")):
             doc = self.corpus.id2doc[doc_id]
             texte_propre = self.corpus.nettoyer_texte(doc.texte)
 
