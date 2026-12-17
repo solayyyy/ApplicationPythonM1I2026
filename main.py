@@ -8,6 +8,7 @@ import xmltodict
 from Corpus import Corpus
 from Document import DocumentFactory
 from test_td5 import verifier_td5
+from SearchEngine import SearchEngine
 
 def recuperer_hackernews(thematique: str, limite: int = 50) -> list:
     params = urllib.parse.urlencode({"query": thematique, "hitsPerPage": limite})
@@ -144,26 +145,26 @@ if __name__ == "__main__":
     corpus.stats(n=10)
 
 
-    #TD7 1.1
-    mots_uniques = set()
-    compteur_occurrences = {}   
+    # #TD7 1.1
+    # mots_uniques = set()
+    # compteur_occurrences = {}   
 
-    for doc in corpus.id2doc.values():
-        texte_propre = corpus.nettoyer_texte(doc.texte)
-        mots = texte_propre.split(" ")
+    # for doc in corpus.id2doc.values():
+    #     texte_propre = corpus.nettoyer_texte(doc.texte)
+    #     mots = texte_propre.split(" ")
 
-        for mot in mots:
-            if mot:
-                mots_uniques.add(mot)
-                compteur_occurrences[mot] = compteur_occurrences.get(mot, 0) + 1
+    #     for mot in mots:
+    #         if mot:
+    #             mots_uniques.add(mot)
+    #             compteur_occurrences[mot] = compteur_occurrences.get(mot, 0) + 1
 
-    vocab = {}
-    for identifiant, mot in enumerate(sorted(mots_uniques)):
-        vocab[mot] = {
-            "id": identifiant,
-            "total_occ": compteur_occurrences[mot]
-        }
+    # vocab = {}
+    # for identifiant, mot in enumerate(sorted(mots_uniques)):
+    #     vocab[mot] = {
+    #         "id": identifiant,
+    #         "total_occ": compteur_occurrences[mot]
+    #     }
 
-    print(f"\nNombre de mots dans vocab : {len(vocab)}")
-    for mot in list(vocab.keys())[:5]:
-        print(f"Mot : '{mot}', ID : {vocab[mot]['id']}")
+    # print(f"\nNombre de mots dans vocab : {len(vocab)}")
+    # for mot in list(vocab.keys())[:5]:
+    #     print(f"Mot : '{mot}', ID : {vocab[mot]['id']}")
