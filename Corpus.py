@@ -9,7 +9,7 @@ from Document import Document, DocumentFactory
 
 
 class Corpus:
-    """Classe gérant une collection de documents et d'auteurs (implémentée en Singleton)."""
+    #Class Corpus pour gérer un ensemble de documents et d'auteurs, avec des fonctionnalités de recherche et de statistiques textuelles.
 
     #Test patron de type Singleton 
     _instance = None
@@ -34,11 +34,10 @@ class Corpus:
 
     @classmethod
     def reset_instance(cls):
-        """Permet de réinitialiser le Singleton (utile pour les tests unitaires ou le chargement)."""
         cls._instance = None
 
     def add_document(self, doc: Document):
-        """Ajoute un document au corpus et met à jour le dictionnaire des auteurs."""
+       
         # Filtre TD 3 (3.3) : ignorer les documents de moins de 20 caractères
         if len(doc.texte.strip()) < 20:
             return
@@ -56,7 +55,7 @@ class Corpus:
         self.authors[nom_auteur].add(doc_id, doc)
 
     def afficher_tri_date(self, n: int = 5):
-        """Affiche les n premiers documents triés par date décroissante."""
+        #Affiche les n premiers documents triés par date décroissante.
         docs_tries = sorted(self.id2doc.values(), key=lambda d: d.date, reverse=True)
         print(f"--- Top {n} documents triés par date ---")
         for doc in docs_tries[:n]:
@@ -64,20 +63,20 @@ class Corpus:
             print(f"[{date_str}] ({doc.getType()}) {doc.titre}")
 
     def afficher_tri_titre(self, n: int = 5):
-        """Affiche les n premiers documents triés par ordre alphabétique du titre."""
+        #Affiche les n premiers documents triés par ordre alphabétique du titre.
         docs_tries = sorted(self.id2doc.values(), key=lambda d: d.titre.lower())
         print(f"--- Top {n} documents triés par titre ---")
         for doc in docs_tries[:n]:
             print(f"({doc.getType()}) {doc.titre}")
 
     def afficher_articles(self):
-        """Affiche tous les articles du corpus avec leur source via getType() (TD 5 - 3.2)."""
+        #Affiche la liste complète des articles du corpus avec leur ID, type et titre.
         print(f"--- Liste des articles du corpus '{self.nom}' ---")
         for doc_id, doc in self.id2doc.items():
             print(f"[{doc_id}] ({doc.getType()}) {doc.titre}")
 
     def stats_auteur(self, nom_auteur: str):
-        """Affiche le nombre de documents et la taille moyenne pour un auteur donné (TD 4 - 2.4)."""
+        #Affiche les statistiques d'un auteur donné, incluant le nombre de documents et la taille moyenne des documents.
         if nom_auteur in self.authors:
             auteur = self.authors[nom_auteur]
             print(f"Auteur : {auteur.name}")
@@ -87,7 +86,7 @@ class Corpus:
             print(f"L'auteur '{nom_auteur}' n'a pas été trouvé dans le corpus.")
 
     def save(self, filepath: str):
-        """Sauvegarde le corpus sur le disque au format CSV (séparateur tabulation)."""
+        #Sauvegarde le corpus dans un fichier CSV tabulé, incluant les attributs spécifiques selon la classe fille du document.
         rows = []
         for doc_id, doc in self.id2doc.items():
             # Sérialisation des attributs spécifiques selon la classe fille
@@ -112,7 +111,7 @@ class Corpus:
         df.to_csv(filepath, sep="\t", index=False, encoding="utf-8")
 
     def load(self, filepath: str):
-        """Charge un corpus depuis un fichier CSV tabulé."""
+        #Charge le corpus depuis un fichier CSV tabulé, en reconstruisant les documents et les auteurs.
         df = pd.read_csv(filepath, sep="\t", encoding="utf-8")
         self.authors.clear()
         self.id2doc.clear()
@@ -134,23 +133,19 @@ class Corpus:
             )
             self.add_document(doc)
 
-    # =========================================================================
-    # TD 6 : Analyse du contenu textuel (Expressions régulières & Statistiques)
-    # =========================================================================
+    
+    # TD 6 : Analyse du contenu textuel 
 
     def _construire_chaine_globale(self):
-        """Concatène tous les textes en une seule chaîne (mise en cache)."""
         if self._chaine_globale is None:
             self._chaine_globale = " ".join(doc.texte for doc in self.id2doc.values())
 
     def search(self, mot_clef: str) -> list[str]:
-        """Retourne les passages contenant le mot-clé (TD 6 - 1.1)."""
         self._construire_chaine_globale()
         pattern = re.compile(rf".{{0,40}}\b{re.escape(mot_clef)}\b.{{0,40}}", re.IGNORECASE)
         return pattern.findall(self._chaine_globale)
 
     def concorde(self, expression: str, taille_contexte: int = 30) -> pd.DataFrame:
-        """Construit un concordancier sous forme de DataFrame pandas (TD 6 - 1.2)."""
         self._construire_chaine_globale()
         pattern = re.compile(
             rf"(.{{0,{taille_contexte}}})(\b{re.escape(expression)}\b)(.{{0,{taille_contexte}}})",
@@ -168,13 +163,11 @@ class Corpus:
     #Partie 2.1 TD6
     @staticmethod
     def supprimer_balises(texte: str) -> str:
-        """Remplace toutes les balises HTML par des espaces (TD 6 - 2.1)."""
         texte_unescaped = html.unescape(texte)
         return re.sub(r"<[^>]+>", " ", texte_unescaped)
 
     #Nettoyage du texte TD 6 - 2.2
     def nettoyer_texte(self, texte: str) -> str:
-        """Applique la chaîne de nettoyage complète sur un texte (TD 6 - 2.2)."""
         texte = self.supprimer_balises(texte)
         texte = texte.lower()
         texte = texte.replace("\n", " ").replace("\r", " ")
@@ -184,8 +177,7 @@ class Corpus:
         texte = re.sub(r"\s+", " ", texte).strip()
         return texte
 
-    def stats(self, n: int = 10) -> pd.DataFrame:
-        
+    def stats(self, n: int = 10) -> pd.DataFrame:     
         #TD6 Partie 2.3 : Statistiques textuelles (fréquence des mots et fréquence des documents)
         term_freq: dict[str, int] = {}
         doc_freq: dict[str, int] = {}
