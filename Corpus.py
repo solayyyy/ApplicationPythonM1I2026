@@ -70,7 +70,7 @@ class Corpus:
             print(f"({doc.getType()}) {doc.titre}")
 
     def save(self, filepath: str):
-        """Sauvegarde le corpus sur le disque au format CSV (séparateur tabulation)."""
+        """Sauvegarde le corpus sur le disque au format CSV (séparateur tabulation).""" 
         rows = []
         for doc_id, doc in self.id2doc.items():
             # Sérialisation des attributs spécifiques selon la classe fille
@@ -117,9 +117,8 @@ class Corpus:
             )
             self.add_document(doc)
 
-    # =========================================================================
+
     # TD 6 : Analyse du contenu textuel (Expressions régulières & Statistiques)
-    # =========================================================================
 
     def _construire_chaine_globale(self):
         """Concatène tous les textes en une seule chaîne (mise en cache)."""
