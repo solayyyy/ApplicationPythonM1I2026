@@ -2,6 +2,10 @@ import pandas as pd
 import re
 from Corpus import Corpus
 from Document import Document
+from SearchEngine import SearchEngine
+from tqdm import tqdm
+
+
 
 corpus = Corpus("Discours US")
 df = pd.read_csv("discours_US.csv", sep="\t")
@@ -31,6 +35,23 @@ for phrase in phrases:
                 texte=phrase_propre
             )
             corpus.add_document(doc)
+
+#initialisation de la fonction            
+search_engine = SearchEngine(corpus)
+
+test1 = search_engine.search("freedom", n_docs=5)
+print("=== Résultats pour 'freedom' ===")
+print(test1)
+
+
+test2 = search_engine.search("economy jobs", n_docs=5)
+print("\n=== Résultats pour 'economy jobs' ===")
+print(test2)
+
+
+test3 = search_engine.search("american people", n_docs=5)
+print("\n=== Résultats pour 'american people' ===")
+print(test3)
 
 #test
 resultats = corpus.search("CLINTON")

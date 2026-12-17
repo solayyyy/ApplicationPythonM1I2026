@@ -86,11 +86,9 @@ class Corpus:
             print(f"L'auteur '{nom_auteur}' n'a pas été trouvé dans le corpus.")
 
     def save(self, filepath: str):
-<<<<<<< HEAD
-        """Sauvegarde le corpus sur le disque au format CSV (séparateur tabulation).""" 
-=======
+
         #Sauvegarde le corpus dans un fichier CSV tabulé, incluant les attributs spécifiques selon la classe fille du document.
->>>>>>> 331163de7bb91abb14f4f264159a63340fd70fa7
+
         rows = []
         for doc_id, doc in self.id2doc.items():
             # Sérialisation des attributs spécifiques selon la classe fille
@@ -136,14 +134,8 @@ class Corpus:
                 **extra
             )
             self.add_document(doc)
-
-<<<<<<< HEAD
-
-    # TD 6 : Analyse du contenu textuel (Expressions régulières & Statistiques)
-=======
     
     # TD 6 : Analyse du contenu textuel 
->>>>>>> 331163de7bb91abb14f4f264159a63340fd70fa7
 
     def _construire_chaine_globale(self):
         if self._chaine_globale is None:
