@@ -2,8 +2,6 @@ from datetime import datetime
 
 
 class Document:
-    """Classe mère représentant un document générique du corpus."""
-
     def __init__(self, titre: str, auteur: str, date: datetime, url: str, texte: str):
         self.titre = titre
         self.auteur = auteur
@@ -23,17 +21,14 @@ class Document:
         print(f"Texte   : {self.texte[:150]}...")
 
     def getType(self) -> str:
-        """Retourne le type de document."""
         return self.type
 
     def __str__(self) -> str:
-        """Représentation digeste de l'instance (son titre)."""
         return self.titre
 
 
 class HackerNewsDocument(Document):
     #Classe fille représentant un Hacker News.
-
     #TD5 Partie 1.1.1
     def __init__(self, titre: str, auteur: str, date: datetime, url: str, texte: str, nb_commentaires: int = 0):
         super().__init__(titre, auteur, date, url, texte)
@@ -57,7 +52,6 @@ class HackerNewsDocument(Document):
 
 class ArxivDocument(Document):
     #Classe fille Arxiv.
-
     #TD5 Partie 2.1.1
     def __init__(self, titre: str, auteur: str, date: datetime, url: str, texte: str, co_auteurs: list[str] | None = None):
         super().__init__(titre, auteur, date, url, texte)

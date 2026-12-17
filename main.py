@@ -10,7 +10,6 @@ from Document import DocumentFactory
 from test_td5 import verifier_td5
 
 def recuperer_hackernews(thematique: str, limite: int = 50) -> list:
-    """Interroge l'API Algolia de Hacker News et retourne une liste de HackerNewsDocument."""
     params = urllib.parse.urlencode({"query": thematique, "hitsPerPage": limite})
     url = f"https://hn.algolia.com/api/v1/search?{params}"
 
@@ -46,7 +45,6 @@ def recuperer_hackernews(thematique: str, limite: int = 50) -> list:
 
 
 def recuperer_arxiv(thematique: str, limite: int = 50) -> list:
-    """Interroge l'API d'Arxiv et retourne une liste d'ArxivDocument."""
     params = urllib.parse.urlencode({
         "search_query": f"all:{thematique}",
         "start": 0,
@@ -101,7 +99,6 @@ if __name__ == "__main__":
     #verif td5
     verifier_td5()
 
-    # Chemin multi-plateforme (respect des consignes du rapport)
     dossier_data = os.path.join(os.path.dirname(__file__), "data")
     os.makedirs(dossier_data, exist_ok=True)
     fichier_corpus = os.path.join(dossier_data, "corpus_climate.csv")
