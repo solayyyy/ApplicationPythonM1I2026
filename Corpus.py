@@ -85,10 +85,7 @@ class Corpus:
         else:
             print(f"L'auteur '{nom_auteur}' n'a pas été trouvé dans le corpus.")
 
-    def save(self, filepath: str):
-
-        #Sauvegarde le corpus dans un fichier CSV tabulé, incluant les attributs spécifiques selon la classe fille du document.
-
+    def save(self, filepath: str):        #Sauvegarde le corpus dans un fichier CSV tabulé, incluant les attributs spécifiques selon la classe fille du document.
         rows = []
         for doc_id, doc in self.id2doc.items():
             # Sérialisation des attributs spécifiques selon la classe fille
@@ -134,6 +131,7 @@ class Corpus:
                 **extra
             )
             self.add_document(doc)
+
     
     # TD 6 : Analyse du contenu textuel 
 
@@ -214,5 +212,3 @@ class Corpus:
 
     def __repr__(self) -> str:
         return f"<Corpus '{self.nom}' : {self.ndoc} documents, {self.naut} auteurs>"
-
-    
